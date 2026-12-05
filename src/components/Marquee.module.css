@@ -1,0 +1,58 @@
+.marquee {
+  overflow: hidden;
+  padding-block: clamp(1rem, 2.4vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 46s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.track > span {
+  display: flex;
+  align-items: center;
+  font-size: clamp(2.5rem, 7vw, 6.25rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* A small disc between names */
+.track > span::after {
+  content: "";
+  flex: none;
+  width: 0.14em;
+  height: 0.14em;
+  margin-inline: 0.45em;
+  border-radius: 50%;
+  background: var(--gradient);
+}
+
+/* Alternate the two ends of the width axis */
+.wide {
+  font-weight: 800;
+  font-stretch: 125%;
+}
+
+.narrow {
+  font-weight: 300;
+  font-stretch: 75%;
+  color: var(--fg-muted);
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

@@ -1,0 +1,135 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Reading progress: a hairline that fills as you scroll the page */
+@supports (animation-timeline: scroll()) {
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--gradient);
+    transform-origin: 0 50%;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.links {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.links::-webkit-scrollbar {
+  display: none;
+}
+
+.link {
+  display: inline-block;
+  padding-block: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+}
+
+/* Narrow phones: tighter links, and a fade on the right when the row scrolls */
+@media (max-width: 23.75rem) {
+  .links {
+    gap: 0.7rem;
+  }
+
+  .link {
+    font-size: 0.75rem;
+  }
+}
+
+/* Very small phones: links drop under the initials and wrap */
+@media (max-width: 22.4rem) {
+  .header {
+    height: auto;
+    padding-block: 0.5rem;
+  }
+
+  .inner {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .nav {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    gap: 0.1rem 0.8rem;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 48rem) {
+  .links {
+    gap: 2rem;
+  }
+
+  .link {
+    font-size: var(--text-sm);
+  }
+}

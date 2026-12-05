@@ -1,0 +1,353 @@
+/* Featured project header */
+.name {
+  font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5rem);
+  font-weight: 800;
+  font-stretch: 122%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.head {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  gap: 2rem 4rem;
+}
+
+.summary {
+  max-width: 36rem;
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+.meta {
+  display: grid;
+  gap: 0.875rem;
+  align-content: start;
+}
+
+.metaRow {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.metaLabel {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.25rem 0.7rem;
+  font-size: var(--text-sm);
+  font-weight: 550;
+  line-height: 1.45;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+/*
+ * System map. Each box is a part of the backend; its label sits on the top
+ * edge like a blueprint legend. Lower layers get a denser fill.
+ */
+.map {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display: grid;
+  gap: 2rem;
+}
+
+.layer {
+  --layer-fill: var(--bg);
+  position: relative;
+  padding: 2rem clamp(1.125rem, 3vw, 2rem) 1.5rem;
+  background: var(--layer-fill);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  transition:
+    opacity 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.access {
+  --layer-fill: var(--surface);
+}
+
+.data {
+  --layer-fill: var(--surface-2);
+}
+
+/* Hovering one layer brings it forward and quiets the others */
+@media (hover: hover) {
+  .map:has(.layer:hover) .layer:not(:hover) {
+    opacity: 0.38;
+  }
+
+  .layer:hover {
+    border-color: var(--fg);
+  }
+}
+
+.legend {
+  position: absolute;
+  top: 0;
+  left: clamp(0.75rem, 2.5vw, 1.5rem);
+  transform: translateY(-50%);
+  padding: 0 0.55rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-stretch: 115%;
+  line-height: 1.5;
+  background: linear-gradient(var(--bg) 50%, var(--layer-fill) 50%) no-repeat;
+}
+
+.pair {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Sales pipeline: stages joined by moving dashes, with a highlight that
+   steps from stage to stage */
+.stages {
+  --connector: 2rem;
+  display: grid;
+  gap: var(--connector);
+}
+
+.stage {
+  position: relative;
+  padding: 0.9rem 1rem;
+  font-weight: 750;
+  font-stretch: 115%;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--fg);
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+
+.stage:not(:last-child)::before,
+.stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+}
+
+.stage:not(:last-child)::after {
+  left: calc(50% - 1px);
+  top: 100%;
+  width: 2px;
+  height: calc(var(--connector) - 9px);
+  background: repeating-linear-gradient(to bottom, var(--fg) 0 5px, transparent 5px 10px);
+}
+
+.stage:not(:last-child)::before {
+  left: calc(50% - 5px);
+  top: calc(100% + var(--connector) - 9px);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--fg);
+}
+
+.layerNote {
+  margin-top: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.layerText {
+  max-width: 48rem;
+  line-height: 1.55;
+}
+
+.items {
+  display: grid;
+}
+
+.item {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.item + .item {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+
+.itemName {
+  font-weight: 700;
+  font-stretch: 106%;
+}
+
+.itemDetail {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    animation: stage-active 4s infinite;
+    animation-delay: calc(var(--i) * 1s);
+  }
+
+  .stage:not(:last-child)::after {
+    animation: flow-down 0.8s linear infinite;
+  }
+}
+
+@keyframes stage-active {
+  0%,
+  22% {
+    color: var(--on-gradient);
+    background-image: var(--gradient);
+    box-shadow: inset 0 0 0 1.5px transparent;
+  }
+  30%,
+  100% {
+    color: var(--fg);
+    background-image: none;
+    box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  }
+}
+
+@keyframes flow-down {
+  to {
+    background-position: 0 10px;
+  }
+}
+
+@keyframes flow-right {
+  to {
+    background-position: 10px 0;
+  }
+}
+
+/* More projects: rows that fill white from the bottom on hover */
+.more {
+  margin-top: clamp(4.5rem, 10vw, 7rem);
+}
+
+.moreTitle {
+  margin-bottom: 1.25rem;
+  font-size: var(--text-lg);
+  font-weight: 750;
+  font-stretch: 112%;
+}
+
+.moreList {
+  border-top: 1px solid var(--line-strong);
+}
+
+.moreList li {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.moreRow {
+  display: grid;
+  gap: 0.5rem 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(0.75rem, 2vw, 1.25rem);
+  color: var(--fg);
+  text-decoration: none;
+  background: var(--gradient) no-repeat 0 100% / 100% 0%;
+  transition:
+    background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1),
+    color 0.3s ease 0.05s;
+}
+
+.moreRow:hover,
+.moreRow:focus-visible {
+  color: var(--on-gradient);
+  background-size: 100% 100%;
+}
+
+.moreName {
+  font-size: clamp(1.875rem, 1rem + 3.4vw, 3.5rem);
+  font-weight: 800;
+  font-stretch: 122%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.moreText {
+  max-width: 34rem;
+  opacity: 0.72;
+}
+
+.moreDomain {
+  justify-self: start;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moreRow,
+  .layer {
+    transition: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .metaRow {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .stages {
+    --connector: 2.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stage:not(:last-child)::after {
+    left: 100%;
+    top: calc(50% - 1px);
+    width: calc(var(--connector) - 9px);
+    height: 2px;
+    background: repeating-linear-gradient(to right, var(--fg) 0 5px, transparent 5px 10px);
+  }
+
+  .stage:not(:last-child)::before {
+    left: calc(100% + var(--connector) - 9px);
+    top: calc(50% - 5px);
+    border: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 7px solid var(--fg);
+  }
+}
+
+@media (min-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  .stage:not(:last-child)::after {
+    animation-name: flow-right;
+  }
+}
+
+@media (min-width: 56rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moreRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 10rem;
+    align-items: baseline;
+  }
+
+  .moreDomain {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 62rem) {
+  .head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}

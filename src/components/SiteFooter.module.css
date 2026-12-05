@@ -1,0 +1,82 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+/* The hero's glow, mirrored, closes the page */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 20% -15% -40%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 25% 60%, color-mix(in srgb, var(--grad-b) 20%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 80% 40%, color-mix(in srgb, var(--grad-a) 20%, transparent), transparent 70%);
+  filter: blur(30px);
+}
+
+.inner {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 9vw, 6.5rem) var(--gutter) 2.5rem;
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* The email is the call to action: big, and it widens on hover */
+.email {
+  justify-self: start;
+  max-width: 100%;
+  color: transparent;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: clamp(1.25rem, 0.2rem + 5.2vw, 4.25rem);
+  font-weight: 800;
+  font-stretch: 100%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--line-strong);
+  overflow-wrap: break-word;
+  transition:
+    font-stretch 0.6s var(--ease-out),
+    text-decoration-color 0.3s ease;
+}
+
+.email:hover {
+  font-stretch: 112%;
+  text-decoration-color: var(--grad-b);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.links a {
+  color: var(--fg);
+  font-weight: 600;
+  text-underline-offset: 0.35em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email {
+    transition: none;
+  }
+}

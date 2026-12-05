@@ -1,0 +1,194 @@
+.timeline {
+  display: grid;
+  gap: 4rem;
+}
+
+.entry {
+  display: grid;
+  gap: 1rem;
+}
+
+.period {
+  display: grid;
+  align-content: start;
+  font-size: var(--text-lg);
+  font-weight: 750;
+  font-stretch: 115%;
+  line-height: 1.15;
+}
+
+.periodTo {
+  font-weight: 350;
+  font-stretch: 85%;
+  color: var(--fg-muted);
+}
+
+/* Rail and dot mark this role on the timeline */
+.content {
+  position: relative;
+  max-width: 46rem;
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
+  border-left: 1px solid var(--line-strong);
+}
+
+.content::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 0.6rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+.role {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.company {
+  margin-top: 0.5rem;
+  color: var(--fg-muted);
+}
+
+.highlights {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+/* Small white squares as markers */
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.42em;
+  height: 0.42em;
+  background: var(--fg);
+}
+
+.highlights mark {
+  padding: 0.04em 0.24em;
+  font-weight: 750;
+  color: var(--on-gradient);
+  background: var(--gradient);
+  border-radius: 3px;
+}
+
+/* Query race */
+.race {
+  margin-top: 2.75rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.raceTitle {
+  font-weight: 700;
+  font-stretch: 108%;
+}
+
+.lanes {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.875rem;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 4.75rem;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: var(--text-sm);
+}
+
+.laneLabel {
+  color: var(--fg-muted);
+}
+
+.track {
+  display: block;
+  height: 0.75rem;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  min-width: 0.75rem;
+  border-radius: 999px;
+}
+
+.fillBefore {
+  background: #6b6b6b;
+}
+
+.fillAfter {
+  background: var(--gradient);
+}
+
+.laneValue {
+  font-weight: 700;
+  text-align: right;
+}
+
+.raceFoot {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.raceNote {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.replay {
+  padding: 0.45rem 1rem;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--on-gradient);
+  background: var(--gradient);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.replay:hover {
+  opacity: 0.85;
+}
+
+.keyProject {
+  margin-top: 2.25rem;
+}
+
+.keyProject a {
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+@media (min-width: 48rem) {
+  .entry {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}

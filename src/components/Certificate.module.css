@@ -1,0 +1,136 @@
+.list {
+  display: grid;
+  gap: 2rem;
+}
+
+/* A pass in the gradient, with a perforated stub */
+.pass {
+  position: relative;
+  display: grid;
+  max-width: 48rem;
+  color: var(--on-gradient);
+  background: var(--gradient);
+  border-radius: 20px;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.pass :focus-visible {
+  outline-color: var(--bg);
+}
+
+.main {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.title {
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  font-weight: 850;
+  font-stretch: 122%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.issuer {
+  margin-top: 1.25rem;
+  font-size: var(--text-md);
+  font-weight: 650;
+}
+
+.issued {
+  margin-top: 0.25rem;
+  color: rgb(0 0 0 / 0.74);
+}
+
+.stub {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 2px dashed rgb(0 0 0 / 0.3);
+}
+
+/* Notches at both ends of the perforation, cut in the page colour */
+.stub::before,
+.stub::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.stub::before {
+  left: -14px;
+}
+
+.stub::after {
+  right: -14px;
+}
+
+.credential dt {
+  font-size: var(--text-sm);
+  color: rgb(0 0 0 / 0.74);
+}
+
+.credential dd {
+  margin-top: 0.125rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.button {
+  justify-self: start;
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+  background: var(--bg);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+@media (min-width: 40rem) {
+  .pass {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    transform: rotate(-2deg);
+  }
+
+  .pass:hover,
+  .pass:focus-within {
+    transform: rotate(0deg);
+  }
+
+  .stub {
+    border-top: 0;
+    border-left: 2px dashed rgb(0 0 0 / 0.3);
+  }
+
+  .stub::before,
+  .stub::after {
+    left: -15px;
+    right: auto;
+  }
+
+  .stub::before {
+    top: -14px;
+  }
+
+  .stub::after {
+    top: auto;
+    bottom: -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass {
+    transition: none;
+  }
+}

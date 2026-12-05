@@ -1,0 +1,160 @@
+:root {
+  /* Colour: black page and white type, plus one two-colour gradient.
+     Change --grad-a and --grad-b to recolour the whole site. */
+  --grad-a: #ff8a00;
+  --grad-b: #ff2e88;
+  --gradient: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+  --on-gradient: #000000;
+  --bg: #000000;
+  --fg: #ffffff;
+  --fg-muted: rgb(255 255 255 / 0.66);
+  --fg-faint: rgb(255 255 255 / 0.4);
+  --line: rgb(255 255 255 / 0.16);
+  --line-strong: rgb(255 255 255 / 0.4);
+  --surface: #0e0e0e;
+  --surface-2: #171717;
+  --hover: #2b2b2b;
+
+  /* Type: Mona Sans only; width and weight carry the hierarchy */
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  --text-sm: 0.9375rem; /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-md: 1.3125rem; /* 21px */
+  --text-lg: 1.5rem; /* 24px */
+
+  /* Layout */
+  --max: 80rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --header-height: 3.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-base: 1.125rem; /* 18px */
+    --header-height: 4rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  scrollbar-color: #444444 var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  /* hidden for older Safari, clip where supported (keeps the sticky header working) */
+  overflow-x: hidden;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fine film grain over the black, kept grey so no colour sneaks in */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  color: var(--on-gradient);
+  background: var(--grad-b);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+mark {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  z-index: 1001;
+  transform: translateY(-120%);
+  padding: 0.75rem 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 650;
+  text-decoration: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
