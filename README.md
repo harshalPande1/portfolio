@@ -2,7 +2,7 @@
 
 Personal portfolio built with Next.js 16 (App Router) and TypeScript.
 
-Sections: About me, Skills, Professional journey, Projects (VZBAL CRM Panel, plus links to FirSeBooking and FSB Resale) and Certificate.
+Sections: About me, Skills, Professional journey, Projects  and Certificate.
 
 ## Run it locally
 
